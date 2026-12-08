@@ -1,0 +1,12 @@
+# Line endings: text files are stored with LF in the repo and checked out with LF on every system.
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion, no text diff.
+*.aml   binary
+*.efi   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.zip   binary
+*.pdf   binary

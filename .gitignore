@@ -1,0 +1,18 @@
+# Assembled EFI folders and downloaded third-party files never belong in this repository.
+/EFI/
+/build/
+/downloads/
+*.zip
+*.dmg
+*.pkg
+*.efi
+*.kext/Contents/MacOS/
+*.kext/Contents/PlugIns/
+
+# A config with your real SMBIOS values must not be committed.
+config.local.plist
+*.local.plist
+
+.DS_Store
+__pycache__/
+*.pyc

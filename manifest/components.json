@@ -1,0 +1,472 @@
+{
+  "comment": "Third-party components used by the daily configuration. Nothing here is redistributed in this repository; scripts/fetch_components.py downloads each file from its upstream release page and verifies the SHA-256.",
+  "macos": "26.7.3 (Tahoe)",
+  "components": [
+    {
+      "id": "opencore",
+      "name": "OpenCore",
+      "version": "1.0.8",
+      "repo": "acidanthera/OpenCorePkg",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.8/OpenCore-1.0.8-RELEASE.zip",
+      "file": "OpenCore-1.0.8-RELEASE.zip",
+      "sha256": "2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "X64/EFI/BOOT/BOOTx64.efi",
+          "to": "EFI/BOOT/BOOTx64.efi"
+        },
+        {
+          "from": "X64/EFI/OC/OpenCore.efi",
+          "to": "EFI/OC/OpenCore.efi"
+        },
+        {
+          "from": "X64/EFI/OC/Drivers/OpenRuntime.efi",
+          "to": "EFI/OC/Drivers/OpenRuntime.efi"
+        },
+        {
+          "from": "X64/EFI/OC/Drivers/ResetNvramEntry.efi",
+          "to": "EFI/OC/Drivers/ResetNvramEntry.efi"
+        }
+      ],
+      "note": "Utilities/ocvalidate/ocvalidate in the same archive validates config.plist."
+    },
+    {
+      "id": "hfsplus",
+      "name": "HfsPlus.efi",
+      "version": "OcBinaryData c2a98980d30e",
+      "repo": "acidanthera/OcBinaryData",
+      "license": "none (Apple proprietary driver; not redistributed here)",
+      "source": "raw",
+      "url": "https://raw.githubusercontent.com/acidanthera/OcBinaryData/c2a98980d30e/Drivers/HfsPlus.efi",
+      "file": "HfsPlus.efi",
+      "sha256": "a55b5fff36578864ba6792c4c6369c71f6f35b61dd5a853ddf8583cd36c31d8f",
+      "stage": "efi",
+      "install": [
+        {
+          "from": ".",
+          "to": "EFI/OC/Drivers/HfsPlus.efi"
+        }
+      ]
+    },
+    {
+      "id": "lilu",
+      "name": "Lilu",
+      "version": "1.7.2",
+      "repo": "acidanthera/Lilu",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/Lilu/releases/download/1.7.2/Lilu-1.7.2-RELEASE.zip",
+      "file": "Lilu-1.7.2-RELEASE.zip",
+      "sha256": "53967d7dcfaab01023a33df2e969a89522f13d6654a6a56ac4711b62dabf3ab8",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "Lilu.kext",
+          "to": "EFI/OC/Kexts/Lilu.kext"
+        }
+      ]
+    },
+    {
+      "id": "cputscsync",
+      "name": "CpuTscSync",
+      "version": "1.1.2",
+      "repo": "acidanthera/CpuTscSync",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/CpuTscSync/releases/download/1.1.2/CpuTscSync-1.1.2-RELEASE.zip",
+      "file": "CpuTscSync-1.1.2-RELEASE.zip",
+      "sha256": "bc289f780c52015ae788827b3db8e6c2ab9f512992b3a157a4a5c15df1eb4ed3",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "CpuTscSync.kext",
+          "to": "EFI/OC/Kexts/CpuTscSync.kext"
+        }
+      ]
+    },
+    {
+      "id": "virtualsmc",
+      "name": "VirtualSMC (+SMCProcessor, SMCBatteryManager)",
+      "version": "1.3.8",
+      "repo": "acidanthera/VirtualSMC",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/VirtualSMC/releases/download/1.3.8/VirtualSMC-1.3.8-RELEASE.zip",
+      "file": "VirtualSMC-1.3.8-RELEASE.zip",
+      "sha256": "2e29a8aaf91b4eb0bcdf5913ed17e70f5cf76531122acd4132eff7813a54de8b",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "Kexts/VirtualSMC.kext",
+          "to": "EFI/OC/Kexts/VirtualSMC.kext"
+        },
+        {
+          "from": "Kexts/SMCProcessor.kext",
+          "to": "EFI/OC/Kexts/SMCProcessor.kext"
+        },
+        {
+          "from": "Kexts/SMCBatteryManager.kext",
+          "to": "EFI/OC/Kexts/SMCBatteryManager.kext"
+        }
+      ]
+    },
+    {
+      "id": "amfianchor",
+      "name": "AMFIAnchor (+AMFIAnchorInjector)",
+      "version": "0.1.2",
+      "repo": "b00t0x/AMFIAnchor",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/b00t0x/AMFIAnchor/releases/download/0.1.2/AMFIAnchor-0.1.2-Release.zip",
+      "file": "AMFIAnchor-0.1.2-Release.zip",
+      "sha256": "7c4f416bf97e599cf9fe85347ad55a3c454e0eb9944a439a1b04ad16e8beb8bd",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "AMFIAnchor-0.1.2-Release/AMFIAnchor.kext",
+          "to": "EFI/OC/Kexts/AMFIAnchor.kext"
+        }
+      ]
+    },
+    {
+      "id": "amfianchor-injector",
+      "name": "AMFIAnchorInjector.kext (codeless, from the AMFIAnchor source tree)",
+      "version": "0.1.2",
+      "repo": "b00t0x/AMFIAnchor",
+      "license": "BSD-3-Clause",
+      "source": "raw",
+      "url": "https://raw.githubusercontent.com/b00t0x/AMFIAnchor/0.1.2/Injectors/AMFIAnchorInjector.kext/Contents/Info.plist",
+      "file": "AMFIAnchorInjector-Info.plist",
+      "sha256": "787000ebd869d2654d169098daa6e8dac646caf29b842695833f9d5847e2ec68",
+      "stage": "efi",
+      "install": [
+        {
+          "from": ".",
+          "to": "EFI/OC/Kexts/AMFIAnchorInjector.kext/Contents/Info.plist"
+        }
+      ]
+    },
+    {
+      "id": "whateverxe",
+      "name": "WhateverXe",
+      "version": "0.8.7",
+      "repo": "b00t0x/WhateverXe",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/b00t0x/WhateverXe/releases/download/0.8.7/WhateverXe-0.8.7-RELEASE.zip",
+      "file": "WhateverXe-0.8.7-RELEASE.zip",
+      "sha256": "0d4de812b16fd5cce661383a40db1c064d31fcd612858a04536bd29d9d3773b9",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "WhateverXe.kext",
+          "to": "EFI/OC/Kexts/WhateverXe.kext"
+        }
+      ]
+    },
+    {
+      "id": "applealc",
+      "name": "AppleALC",
+      "version": "1.9.8",
+      "repo": "acidanthera/AppleALC",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/AppleALC/releases/download/1.9.8/AppleALC-1.9.8-RELEASE.zip",
+      "file": "AppleALC-1.9.8-RELEASE.zip",
+      "sha256": "d4d36cd2da7863cf7cbfcb0892d45c08457f4f4ddd065a073dd010e46bd63bcb",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "AppleALC.kext",
+          "to": "EFI/OC/Kexts/AppleALC.kext"
+        }
+      ]
+    },
+    {
+      "id": "simplehda",
+      "name": "SimpleHDA",
+      "version": "1.0.2",
+      "repo": "laobamac/SimpleHDA",
+      "license": "no LICENSE file at repo root (see its NOTICE.md and Licenses/); bundles Apple binaries; not redistributed here",
+      "source": "release",
+      "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.2/SimpleHDA-Tahoe-v1.0.2-RELEASE.zip",
+      "file": "SimpleHDA-Tahoe-v1.0.2-RELEASE.zip",
+      "sha256": "4e24a54ea58bc8196c517bd415b263313512832b6e28c455b97e18490a6230f0",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "SimpleHDA-Tahoe-v1.0.2-RELEASE/SimpleHDA.kext",
+          "to": "EFI/OC/Kexts/SimpleHDA.kext"
+        }
+      ]
+    },
+    {
+      "id": "tgldmic",
+      "name": "TGLDmic",
+      "version": "0.5.0",
+      "repo": "labrouss/TGLDmic",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/labrouss/TGLDmic/releases/download/v0.5.0/TGLDmic-0.5.0-kext.zip",
+      "file": "TGLDmic-0.5.0-kext.zip",
+      "sha256": "25c3f8dbc2881dca9fbdd3ef38fd477bb17c32d55044e8d370b906b726d0bff5",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "TGLDmic-0.5.0-kext/TGLDmic.kext",
+          "to": "EFI/OC/Kexts/TGLDmic.kext"
+        }
+      ]
+    },
+    {
+      "id": "brightnesskeys",
+      "name": "BrightnessKeys",
+      "version": "1.0.3",
+      "repo": "acidanthera/BrightnessKeys",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/acidanthera/BrightnessKeys/releases/download/1.0.3/BrightnessKeys-1.0.3-RELEASE.zip",
+      "file": "BrightnessKeys-1.0.3-RELEASE.zip",
+      "sha256": "c9a80f6275e39c18886087a70ba0fe615ce45f83b7afa254b74335f7a92b8544",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "BrightnessKeys.kext",
+          "to": "EFI/OC/Kexts/BrightnessKeys.kext"
+        }
+      ]
+    },
+    {
+      "id": "intelbluetooth",
+      "name": "IntelBluetoothFirmware (+IntelBTPatcher)",
+      "version": "2.4.0",
+      "repo": "OpenIntelWireless/IntelBluetoothFirmware",
+      "license": "GPL-3.0",
+      "source": "release",
+      "url": "https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/download/v2.4.0/IntelBluetooth-v2.4.0.zip",
+      "file": "IntelBluetooth-v2.4.0.zip",
+      "sha256": "78418daa11f620012fc53ba68cbd643c2642a45f2f96c594fd01aaf2bc68fe2b",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "IntelBluetoothFirmware.kext",
+          "to": "EFI/OC/Kexts/IntelBluetoothFirmware.kext"
+        },
+        {
+          "from": "IntelBTPatcher.kext",
+          "to": "EFI/OC/Kexts/IntelBTPatcher.kext"
+        }
+      ]
+    },
+    {
+      "id": "bluetoolfixup",
+      "name": "BlueToolFixup (BrcmPatchRAM)",
+      "version": "2.7.2",
+      "repo": "acidanthera/BrcmPatchRAM",
+      "license": "GPL-2.0",
+      "source": "release",
+      "url": "https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip",
+      "file": "BrcmPatchRAM-2.7.2-RELEASE.zip",
+      "sha256": "e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "BlueToolFixup.kext",
+          "to": "EFI/OC/Kexts/BlueToolFixup.kext"
+        }
+      ]
+    },
+    {
+      "id": "intelmausi",
+      "name": "IntelMausi",
+      "version": "1.0.8",
+      "repo": "acidanthera/IntelMausi",
+      "license": "GPL-2.0",
+      "source": "release",
+      "url": "https://github.com/acidanthera/IntelMausi/releases/download/1.0.8/IntelMausi-1.0.8-RELEASE.zip",
+      "file": "IntelMausi-1.0.8-RELEASE.zip",
+      "sha256": "cc02ea7e972ead536a51e5f6725e79f121026dbf36a766e97044ef2483fd29bc",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "IntelMausi.kext",
+          "to": "EFI/OC/Kexts/IntelMausi.kext"
+        }
+      ]
+    },
+    {
+      "id": "itlwm",
+      "name": "itlwm",
+      "version": "2.3.0",
+      "repo": "OpenIntelWireless/itlwm",
+      "license": "GPL-2.0",
+      "source": "release",
+      "url": "https://github.com/OpenIntelWireless/itlwm/releases/download/v2.3.0/itlwm_v2.3.0_stable.kext.zip",
+      "file": "itlwm_v2.3.0_stable.kext.zip",
+      "sha256": "31ed2e5b4bca92645bfab0a397a1f50212c72a04ea15591c061fe74233e4f82b",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "itlwm.kext",
+          "to": "EFI/OC/Kexts/itlwm.kext"
+        }
+      ],
+      "note": "Join Wi-Fi with HeliPort after install, or put your own SSID/password into itlwm.kext/Contents/Info.plist (WiFiConfig) for the installer stage. Never commit that file."
+    },
+    {
+      "id": "usbtoolbox",
+      "name": "USBToolBox",
+      "version": "1.2.0",
+      "repo": "USBToolBox/kext",
+      "license": "no LICENSE file at repo root",
+      "source": "release",
+      "url": "https://github.com/USBToolBox/kext/releases/download/1.2.0/USBToolBox-1.2.0-RELEASE.zip",
+      "file": "USBToolBox-1.2.0-RELEASE.zip",
+      "sha256": "c315a3a5acfd496dd97d0d19b4fbd1d487103d2fd541c5651583d4c9cebcfe07",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "USBToolBox.kext",
+          "to": "EFI/OC/Kexts/USBToolBox.kext"
+        }
+      ]
+    },
+    {
+      "id": "voodoops2",
+      "name": "VoodooPS2Controller",
+      "version": "2.3.7",
+      "repo": "acidanthera/VoodooPS2",
+      "license": "APSL-2.0",
+      "source": "release",
+      "url": "https://github.com/acidanthera/VoodooPS2/releases/download/2.3.7/VoodooPS2Controller-2.3.7-RELEASE.zip",
+      "file": "VoodooPS2Controller-2.3.7-RELEASE.zip",
+      "sha256": "d5483298736ba4b3b82c7203d9a46968c668fb7af732b8b22c2096deb0acf83f",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "VoodooPS2Controller.kext",
+          "to": "EFI/OC/Kexts/VoodooPS2Controller.kext"
+        }
+      ]
+    },
+    {
+      "id": "voodooi2c",
+      "name": "VoodooI2C (+VoodooI2CHID)",
+      "version": "master CI build of commit 3e30404d (2026-12-01)",
+      "repo": "VoodooI2C/VoodooI2C",
+      "license": "GPL-3.0",
+      "source": "manual",
+      "stage": "efi",
+      "how": "Release 2.9.1 does not match Tiger Lake I2C controllers. Download the build artifact of commit 3e30404d (or newer) from the Actions tab of VoodooI2C/VoodooI2C (requires a GitHub login; artifacts expire), unzip it, and pass the folder with --voodooi2c to assemble_efi.py.",
+      "install": [
+        {
+          "from": "VoodooI2C.kext",
+          "to": "EFI/OC/Kexts/VoodooI2C.kext"
+        },
+        {
+          "from": "VoodooI2CHID.kext",
+          "to": "EFI/OC/Kexts/VoodooI2CHID.kext"
+        }
+      ]
+    },
+    {
+      "id": "s0ixstandby",
+      "name": "S0ixStandby",
+      "version": "0.6.11",
+      "repo": "labrouss/S0ixStandby",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/labrouss/S0ixStandby/releases/download/v0.6.11/S0ixStandby-0.6.11-v0.6.10-1-g64b8c45-Release.zip",
+      "file": "S0ixStandby-0.6.11-v0.6.10-1-g64b8c45-Release.zip",
+      "sha256": "29e5d1788d3fee065deb04beb239b96da2c02ef9fba309746311a575b5b48629",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "S0ixStandby.kext",
+          "to": "EFI/OC/Kexts/S0ixStandby.kext"
+        }
+      ]
+    },
+    {
+      "id": "ssdt-deepidle",
+      "name": "SSDT-DEEPIDLE.aml (S0ixStandby)",
+      "version": "0.6.11",
+      "repo": "labrouss/S0ixStandby",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/labrouss/S0ixStandby/releases/download/v0.6.11/SSDT-DEEPIDLE.aml",
+      "file": "SSDT-DEEPIDLE.aml",
+      "sha256": "477c92c60a767cde3baef858932d652a91b962f5e01cd7baf6467c544c7a46f0",
+      "stage": "efi",
+      "install": [
+        {
+          "from": ".",
+          "to": "EFI/OC/ACPI/SSDT-DEEPIDLE.aml"
+        }
+      ]
+    },
+    {
+      "id": "deepidleinputwake",
+      "name": "DeepIdleInputWake",
+      "version": "1.1.1",
+      "repo": "labrouss/S0ixStandby",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/labrouss/S0ixStandby/releases/download/v0.6.19/DeepIdleInputWake-1.1.1-Release.zip",
+      "file": "DeepIdleInputWake-1.1.1-Release.zip",
+      "sha256": "379ba7130edbe2aafe4583707af37678672c5fbdac5c89c23f2a4986bd947416",
+      "stage": "efi",
+      "install": [
+        {
+          "from": "DeepIdleInputWake.kext",
+          "to": "EFI/OC/Kexts/DeepIdleInputWake.kext"
+        }
+      ]
+    },
+    {
+      "id": "whateverxe-graphics",
+      "name": "WhateverXe Graphics (installer)",
+      "version": "0.4.6",
+      "repo": "b00t0x/WhateverXe-Graphics",
+      "license": "no license detected by GitHub; see upstream",
+      "source": "release",
+      "url": "https://github.com/b00t0x/WhateverXe-Graphics/releases/download/v0.4.6/WhateverXe-Graphics-0.4.6.pkg",
+      "file": "WhateverXe-Graphics-0.4.6.pkg",
+      "sha256": "70d5045937c3d34dabf6c5b7faf001bec904f6c64b6c1d4d0d350bea62200933",
+      "stage": "post-install",
+      "install": [],
+      "note": "Run after macOS is installed and WhateverXe/AMFIAnchor are enabled. Unsigned package."
+    },
+    {
+      "id": "tgldmic-hal",
+      "name": "TGLDmic HAL plug-in (installer)",
+      "version": "0.5.0",
+      "repo": "labrouss/TGLDmic",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/labrouss/TGLDmic/releases/download/v0.5.0/TGLDmic-0.5.0.pkg",
+      "file": "TGLDmic-0.5.0.pkg",
+      "sha256": "81dd4550eda13bf18013cb052999238dde75693dee41eec02906f047e2199f89",
+      "stage": "post-install",
+      "install": [],
+      "note": "Adds the 'Internal Microphone (TGLDmic)' input device."
+    },
+    {
+      "id": "heliport",
+      "name": "HeliPort",
+      "version": "1.5.0",
+      "repo": "OpenIntelWireless/HeliPort",
+      "license": "BSD-3-Clause",
+      "source": "release",
+      "url": "https://github.com/OpenIntelWireless/HeliPort/releases/download/v1.5.0/HeliPort.dmg",
+      "file": "HeliPort.dmg",
+      "sha256": "49cbe7abea742a3c662a836f14c05b79b3e6e6577c897b57101f5bd0a086eec8",
+      "stage": "post-install",
+      "install": [],
+      "note": "Wi-Fi menu bar app for itlwm."
+    }
+  ]
+}
