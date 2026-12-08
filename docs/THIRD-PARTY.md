@@ -1,6 +1,7 @@
 # Third-party components
 
-This repository contains only our own configuration, ACPI sources, scripts and notes.
+This repository contains only our own configuration, ACPI sources, scripts and notes
+(BSD-3-Clause, see `LICENSE`).
 **No third-party driver, firmware or Apple file is redistributed here.**
 `scripts/fetch_components.py` downloads each item below from its upstream release page and
 verifies the SHA-256 recorded in `manifest/components.json`.
