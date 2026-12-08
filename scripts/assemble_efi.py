@@ -25,6 +25,7 @@ The result is NOT ready to boot until you have done that and run ocvalidate.
 Requires the `unzip` command (present on macOS and most Linux systems).
 """
 import argparse
+import hashlib
 import json
 import os
 import plistlib
@@ -40,6 +41,14 @@ PLACEHOLDERS = {
     "SystemUUID": "00000000-0000-0000-0000-000000000000",
     "ROM": bytes.fromhex("112233445566"),
 }
+
+
+def sha256_of(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def copy_any(src, dst):
@@ -77,6 +86,7 @@ def main():
         manifest = json.load(fh)
 
     problems = []
+    notes = []
     for comp in manifest["components"]:
         if comp.get("stage") != "efi" or not comp.get("install"):
             continue
@@ -102,6 +112,12 @@ def main():
                 problems.append(f"{comp['id']}: {item['from']} not found")
                 continue
             copy_any(src, os.path.join(out, item["to"]))
+        for rel, want in comp.get("known_good_sha256", {}).items():
+            path = os.path.join(base, rel) if base else None
+            if not path or not os.path.exists(path):
+                notes.append(f"{comp['id']}: {rel} not found, cannot compare with the tested build")
+            elif sha256_of(path) != want:
+                notes.append(f"{comp['id']}: {rel} differs from the build tested on this laptop (may still work)")
 
     oc = os.path.join(out, "EFI", "OC")
     os.makedirs(os.path.join(oc, "ACPI"), exist_ok=True)
@@ -153,6 +169,8 @@ def main():
     if still_placeholder:
         print("SMBIOS fields still at placeholder values: " + ", ".join(still_placeholder))
         print("  -> generate your own before booting (config/SMBIOS.md)")
+    for n in notes:
+        print("note: " + n)
     if problems:
         print(f"{len(problems)} problem(s):")
         for p in problems:

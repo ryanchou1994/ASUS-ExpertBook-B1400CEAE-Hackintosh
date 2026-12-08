@@ -370,7 +370,15 @@
           "from": "VoodooI2CHID.kext",
           "to": "EFI/OC/Kexts/VoodooI2CHID.kext"
         }
-      ]
+      ],
+      "known_good_sha256": {
+        "VoodooI2C.kext/Contents/MacOS/VoodooI2C": "5a741bd3c3b3ae7e4ea77152676f8f017a3cfadc2b04c4f53c3e6cc295da6333",
+        "VoodooI2C.kext/Contents/PlugIns/VoodooGPIO.kext/Contents/MacOS/VoodooGPIO": "616c3e0fae4bc44dc8ca9543c7f36005f512dd2f59b5b0529e3bf78c6055e1f8",
+        "VoodooI2C.kext/Contents/PlugIns/VoodooI2CServices.kext/Contents/MacOS/VoodooI2CServices": "05d4165bd24e76f0bb1a2c15cfc226885b10ebcccd62c31cf7114ac60f734971",
+        "VoodooI2C.kext/Contents/PlugIns/VoodooInput.kext/Contents/MacOS/VoodooInput": "cadfdc37618b796ccc8eac5941f760f981a98801d2e61fa4715a7ec29139883b",
+        "VoodooI2CHID.kext/Contents/MacOS/VoodooI2CHID": "41265cdd66c939f776e825491b436eee4a4766e36ce766ea7e37776dc04d8f9a"
+      },
+      "known_good_note": "SHA-256 of the executables in the build used on the test machine. A different (newer) build may also work; assemble_efi.py only warns on mismatch. Note: a newer master build (1b660b65) was tried and did not fix the physical trackpad click."
     },
     {
       "id": "s0ixstandby",
