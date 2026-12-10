@@ -65,7 +65,7 @@ python3 scripts/assemble_efi.py \
 
 ## 8. 安裝階段的設定
 
-- 本倉庫的 `config/config.plist` 由作者日常使用的設定去識別而來（還沒在機器上開機驗證過），裡面已經開了顯示加速：WhateverXe、AMFIAnchor、AMFIAnchorInjector 三個 kext 啟用，boot-args 有 `-allow3d -disablegfxfirmware -igfxdvmt`，`csr-active-config` 是 `03080000`，內顯另加 `framebuffer-patch-enable` 與 `framebuffer-stolenmem` 兩個屬性。
+- 本倉庫的 `config/config.plist` 由作者日常使用的設定去識別而來（沒有拿去開機過；跟作者日常版逐位元比對過，見首頁已知限制），裡面已經開了顯示加速：WhateverXe、AMFIAnchor、AMFIAnchorInjector 三個 kext 啟用，boot-args 有 `-allow3d -disablegfxfirmware -igfxdvmt`，`csr-active-config` 是 `03080000`，內顯另加 `framebuffer-patch-enable` 與 `framebuffer-stolenmem` 兩個屬性。
 - 避坑第 5 條：安裝環境沒有 Intel 顯示驅動也畫得出畫面，安裝階段不要開顯示加速。
 - 作者安裝時用的是更早、元件較少的設定，上面這幾項當時都是關的，進桌面後才打開。拿本倉庫這份設定、只把這幾項關掉去安裝，沒有實際測過。
 - 安裝階段要上網的話，可以在 `itlwm.kext/Contents/Info.plist` 的 `WiFiConfig` 填自己的 Wi-Fi，或裝好後再用 HeliPort 連；填了帳密的那個檔不要提交。

@@ -65,7 +65,7 @@ Steps to assemble an EFI folder. Run them from the repository root; you need Pyt
 - **Do not add the `-s0ixd3` boot argument.** The light-sleep driver's documentation suggests it, but on this laptop the GPU then restarts about every 10 seconds.
 - **The trackpad driver has to be a CI build.** VoodooI2C release 2.9.1 does not support this generation; as of 2026-12, support exists only on master and there has been no release after 2.9.1. CI builds require a GitHub login and expire. The assembly script only warns about a different build.
 - **Not tested:** headphone jack, wired Ethernet; anything not listed in the status table.
-- **Neither the public config nor the recompiled SSDTs have been boot-tested yet.** The config differs from the author's daily one only in the four SMBIOS identity fields (placeholders) and the two disabled patches; the SSDT sources had their header author field changed, so the `.aml` files you compile are not identical to the ones on the author's laptop.
+- **The public build itself has not been booted; it was compared byte by byte instead.** A folder assembled from this repository (with the author's own SMBIOS values filled in) was compared file by file with the one the author boots every day: the config differs only by two kernel patches that were already disabled, three SSDTs differ only in the header OEM ID and checksum, and the Wi-Fi driver differs only by the author's own Wi-Fi credentials; all other files are identical.
 
 ## License
 
