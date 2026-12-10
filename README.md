@@ -1,0 +1,72 @@
+# ASUS-ExpertBook-B1400CEAE-Hackintosh (draft)
+
+OpenCore configuration and troubleshooting notes for running macOS 26 Tahoe (the author uses 26.7.3) on the ASUS ExpertBook B1400CEAE (Core i7-1165G7 / Iris Xe, Tiger Lake), for people who own this laptop. This repository contains no third-party driver, firmware or Apple file; it provides a download list, SHA-256 hashes and a download script instead.
+
+## Highlights
+
+| What you get | Where |
+|---|---|
+| A de-identified copy of the author's daily OpenCore 1.0.8 configuration: the four SMBIOS identity fields are reset to the placeholders from OpenCore's sample, and two kernel patches that were already disabled are removed | `config/config.plist`, `config/SMBIOS.md`, `docs/THIRD-PARTY.md` |
+| A status table of what works and which component it relies on; anything not listed was not tested | `docs/STATUS.zh-TW.md` (Chinese) |
+| 25 troubleshooting entries, most written as symptom, cause, fix and how it was confirmed; a few only record the symptom and an unresolved conclusion | `docs/PITFALLS.zh-TW.md` (Chinese) |
+| A list of 25 third-party components, 24 of them pinned by SHA-256 and downloaded from upstream release pages or from files at a fixed tag or commit; the assembly script checks that every ACPI table, kext and UEFI driver enabled in the config is present | `manifest/components.json`, `scripts/` |
+| Six hand-written SSDT sources, plus one experimental SSDT that throws the motherboard clock off on the author's laptop and should not be used | `acpi/`, `acpi/experimental/` |
+
+## Installation
+
+The configuration hides the internal NVMe and SATA drives with `class-code`; the author installed macOS on an external USB SSD and left the original system untouched. Step-by-step instructions are in [docs/INSTALL.zh-TW.md](docs/INSTALL.zh-TW.md) (Chinese). The order is: create the installer → BIOS and boot order → download third-party components → compile the SSDTs → generate your own SMBIOS → assemble the EFI → boot and install → packages to install after macOS is up.
+
+## Quick Start
+
+Steps to assemble an EFI folder. Run them from the repository root; you need Python 3, `unzip`, iasl and a network connection to download the components.
+
+1. Download the third-party components and verify their SHA-256 (`--include-post-install` also fetches the installers used after macOS is installed):
+
+   ```
+   python3 scripts/fetch_components.py --out <download-dir> --include-post-install
+   ```
+
+2. Download the VoodooI2C trackpad driver by hand: release 2.9.1 does not match the I2C controllers of this generation, so get the build artifact of commit `3e30404d` (or newer) from the Actions tab of VoodooI2C/VoodooI2C and unzip it. This requires a GitHub login, and artifacts expire. The SHA-256 of the executables in the build on the author's laptop is recorded under `known_good_sha256` in `manifest/components.json` (the files themselves do not show which commit they came from); with a different build the assembly script only warns.
+3. Compile the six `.dsl` files in `acpi/` to `.aml` with iasl and put them in one folder (leave out the one in `acpi/experimental/`).
+4. Generate your own serial number, board serial, UUID and ROM as described in [config/SMBIOS.md](config/SMBIOS.md).
+5. Assemble (replace the bracketed part with the values from step 4):
+
+   ```
+   python3 scripts/assemble_efi.py \
+       --downloads <dir used with fetch_components.py --out> \
+       --acpi <dir with your compiled SSDT-*.aml> \
+       --voodooi2c <dir containing VoodooI2C.kext and VoodooI2CHID.kext> \
+       --out <empty output dir> \
+       [--serial S --mlb M --uuid U --rom 112233445566]
+   ```
+
+   `all tables, kexts and drivers referenced by config.plist are present` means every ACPI table, kext and UEFI driver enabled in the config is in place; it does not mean the folder will boot.
+6. Check the assembled `EFI/OC/config.plist` with `Utilities/ocvalidate/ocvalidate` from the OpenCore archive. Do not boot from this folder until your own SMBIOS values are filled in and ocvalidate passes.
+
+## Documentation
+
+| If you want to | Read |
+|---|---|
+| Install from scratch | [docs/INSTALL.zh-TW.md](docs/INSTALL.zh-TW.md) (Chinese) |
+| Check whether a feature works | [docs/STATUS.zh-TW.md](docs/STATUS.zh-TW.md) (Chinese) |
+| Look up a problem the author already ran into | [docs/PITFALLS.zh-TW.md](docs/PITFALLS.zh-TW.md) (Chinese) |
+| Generate your own SMBIOS identity fields | [config/SMBIOS.md](config/SMBIOS.md) (Chinese and English) |
+| Check versions, sources and licenses of third-party components | [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md) (English), [manifest/components.json](manifest/components.json) |
+| Compare two configs, decode macOS panic logs from Linux, run sleep/wake test loops | [tools/](tools/) (usage at the top of each file, in Chinese) |
+
+## Known limitations
+
+- **Pressing the trackpad down until it clicks does nothing.** Tap-to-click works (after login). A newer VoodooI2C master build and interrupt mode behave the same; the cause is unresolved.
+- **Touching the trackpad does not wake the screen when it is dark or the laptop is asleep**; press a key instead. Presumably DeepIdleInputWake does not recognize this trackpad (its device name `ETPD` is not in the auto-detection list); not verified.
+- **A short press of the power button while awake does not put the laptop to sleep.** The system receives it, but press and release arrive almost at the same moment and are ignored as an accidental touch. Use the menu or close the lid.
+- **Opening the lid does not wake the laptop**; press the power button or a key. `acpi/experimental/SSDT-LIDWAKE.dsl` enables lid wake, but on this laptop it throws the motherboard clock off, so it is not in the config.
+- **Sleeping on battery with the lid closed does not last long.** Measured once: from a full charge it lost about 14–18 % per hour and was empty after roughly 5.5 to a little over 6 hours. Probably related to never reaching the deepest power state (S0ix 0 %); not verified. Shut it down before carrying it around, or let it sleep on AC power.
+- **About 15 % of scheduled wake alarms are not written to the hardware.** In the author's tests a background short wake made up for it within 9 minutes every time, so the laptop still woke on time. No effect in normal use; expect it in automated sleep/wake tests.
+- **Do not add the `-s0ixd3` boot argument.** The light-sleep driver's documentation suggests it, but on this laptop the GPU then restarts about every 10 seconds.
+- **The trackpad driver has to be a CI build.** VoodooI2C release 2.9.1 does not support this generation; as of 2026-12, support exists only on master and there has been no release after 2.9.1. CI builds require a GitHub login and expire. The assembly script only warns about a different build.
+- **Not tested:** headphone jack, wired Ethernet; anything not listed in the status table.
+- **Neither the public config nor the recompiled SSDTs have been boot-tested yet.** The config differs from the author's daily one only in the four SMBIOS identity fields (placeholders) and the two disabled patches; the SSDT sources had their header author field changed, so the `.aml` files you compile are not identical to the ones on the author's laptop.
+
+## License
+
+This repository's own content (configuration, SSDT sources, scripts, documents) is licensed under BSD-3-Clause; see [LICENSE](LICENSE). Third-party components are not included in this repository; see [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md) for their licenses.
