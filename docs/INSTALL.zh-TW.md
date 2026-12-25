@@ -68,6 +68,7 @@ python3 scripts/assemble_efi.py \
 - 本倉庫的 `config/config.plist` 由作者日常使用的設定去識別而來（沒有拿去開機過；跟作者日常版逐位元比對過，見首頁已知限制），裡面已經開了顯示加速：WhateverXe、AMFIAnchor、AMFIAnchorInjector 三個 kext 啟用，boot-args 有 `-allow3d -disablegfxfirmware -igfxdvmt`，`csr-active-config` 是 `03080000`，內顯另加 `framebuffer-patch-enable` 與 `framebuffer-stolenmem` 兩個屬性。
 - 避坑第 5 條：安裝環境沒有 Intel 顯示驅動也畫得出畫面，安裝階段不要開顯示加速。
 - 作者安裝時用的是更早、元件較少的設定，上面這幾項當時都是關的，進桌面後才打開。拿本倉庫這份設定、只把這幾項關掉去安裝，沒有實際測過。
+- 作者安裝當時那份設定裡，這幾項的值是：`Kernel → Add` 裡 WhateverXe、AMFIAnchor、AMFIAnchorInjector 三個 kext 的 `Enabled` 是 `false`；boot-args 沒有 `-allow3d -disablegfxfirmware -igfxdvmt`；`csr-active-config` 是 `00000000`；內顯（`DeviceProperties → Add` 的 `PciRoot(0x0)/Pci(0x2,0x0)`）沒有 `framebuffer-patch-enable`、`framebuffer-stolenmem` 這兩個屬性。要照作者的做法，就把組出來的 `EFI/OC/config.plist` 這幾項改成這樣再去安裝，進桌面後照第 10 節改回來。
 - 安裝階段要上網的話，可以在 `itlwm.kext/Contents/Info.plist` 的 `WiFiConfig` 填自己的 Wi-Fi，或裝好後再用 HeliPort 連；填了帳密的那個檔不要提交。
 
 ## 9. 開機安裝
@@ -75,6 +76,7 @@ python3 scripts/assemble_efi.py \
 - 注意：組出來的設定已經開了顯示加速，作者安裝時用的是沒開的設定；直接用這份開安裝程式沒有實測過（見第 8 節）。
 - 把組好的 `EFI` 資料夾放進外接 SSD 的 EFI 分割區，照第 3 步從外接碟開機。
 - 安裝目的地選外接 SSD 上要裝 macOS 的那塊；內建碟被藏起來，清單上看不到。
+- 想裝到內建碟的話：把內建碟藏起來的是 `DeviceProperties → Add` 裡的兩段 `class-code`，`PciRoot(0x0)/Pci(0x6,0x0)/Pci(0x0,0x0)` 對應內建 NVMe、`PciRoot(0x0)/Pci(0x17,0x0)` 對應 SATA（依 PCI 位址判斷）；拿掉對應的那段，內建碟才會出現在清單上。作者沒有這樣裝過，沒有測試；這會動到原本系統所在的碟，先備份。
 - 安裝會自動重開好幾次，開機順序要讓外接碟排第一（避坑第 3 條）。
 - 設定助理卡在「自動更新」那一頁：見避坑第 4 條。
 - 開機選單第一次要在想預設的項目上按 Ctrl+Enter，之後才會 5 秒自動進 macOS（避坑第 14 條）。

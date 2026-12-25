@@ -48,7 +48,7 @@
 - 症狀：按「繼續」後轉圈超過 15 分鐘，系統其實活著（ping 有回）。
 - 解法：強制關機，改用一套**不載入 Wi-Fi 驅動**的 OpenCore 設定開機，離線走完設定助理，再開回有網路的那套。原因沒查明。
 - 建議：外接碟上留兩套 OpenCore（主要／最小），最小那套在安裝當晚救了兩次。
-- 進桌面後第一件事關自動更新：`softwareupdate --schedule off` 與 `com.apple.SoftwareUpdate` 的幾個鍵。
+- 進桌面後第一件事關自動更新：`softwareupdate --schedule off`，再把 `/Library/Preferences/com.apple.SoftwareUpdate` 的 `AutomaticCheckEnabled`、`AutomaticDownload`、`AutomaticallyInstallMacOSUpdates`、`CriticalUpdateInstall` 四個鍵設成 false（作者把 `ConfigDataInstall` 留著 true）。
 
 ### 5. 顯示加速：照 WhateverXe 說明的順序做
 

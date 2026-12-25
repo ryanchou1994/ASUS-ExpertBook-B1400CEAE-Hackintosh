@@ -48,7 +48,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 - Symptom: after pressing "Continue" it spins for more than 15 minutes. The system is actually alive (ping gets a reply).
 - Workaround: force power off, boot with an OpenCore config that **does not load the Wi-Fi driver**, finish Setup Assistant offline, then boot back into the config that has the network. The cause was not found.
 - Suggestion: keep two OpenCore setups on the external drive (main / minimal). The minimal one got the install out of trouble twice on the night of the installation.
-- The first thing after reaching the desktop is to turn automatic updates off: `softwareupdate --schedule off` and several keys of `com.apple.SoftwareUpdate`.
+- The first thing after reaching the desktop is to turn automatic updates off: `softwareupdate --schedule off`, then set the four keys `AutomaticCheckEnabled`, `AutomaticDownload`, `AutomaticallyInstallMacOSUpdates` and `CriticalUpdateInstall` of `/Library/Preferences/com.apple.SoftwareUpdate` to false (the author left `ConfigDataInstall` at true).
 
 ### 5. Graphics acceleration: follow the order in the WhateverXe instructions
 
