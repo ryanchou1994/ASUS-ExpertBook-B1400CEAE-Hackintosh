@@ -1,6 +1,6 @@
-# 從零安裝（草稿）
+# 從零安裝
 
-作者把 macOS 26 裝到 ASUS ExpertBook B1400CEAE 外接 USB SSD 的步驟整理。命令都取自本倉庫腳本開頭的用法說明；作者沒留下逐字指令的地方只寫做法，並標「待確認」。卡住時先查 [PITFALLS.zh-TW.md](PITFALLS.zh-TW.md)。
+作者把 macOS 26 裝到 ASUS ExpertBook B1400CEAE 外接 USB SSD 的步驟整理。命令都取自本倉庫腳本開頭的用法說明；作者沒留下逐字指令的地方只寫做法。卡住時先查 [PITFALLS.zh-TW.md](PITFALLS.zh-TW.md)。
 
 ## 1. 準備
 
@@ -17,7 +17,7 @@
 - 一開始試的是復原映像，但復原映像安裝時要連網；作者當時接不了網路線，才改做離線碟。
 - 外接 SSD 切成四塊：EFI（放 OpenCore）、一塊 2G 放裝好系統後要用的檔案、一塊 24G 放安裝程式、剩下的裝 macOS。避坑第 4 條建議外接碟上留兩套 OpenCore（主要／最小），作者把最小那套放在那塊 2G 的分割區。
 
-> 待確認：作者尚未補上這一段（製作安裝碟的逐字指令、安裝程式怎麼下載、切分割區用的工具）。
+> 作者當時的逐字指令沒有留下來（安裝程式怎麼下載、`createinstallmedia` 的完整命令列、切分割區用的工具），這裡不憑印象補。下載安裝程式與 `createinstallmedia` 的用法請看 Apple 官方說明〈Create a bootable installer for macOS〉：<https://support.apple.com/101578>。
 
 ## 3. BIOS 與開機順序
 

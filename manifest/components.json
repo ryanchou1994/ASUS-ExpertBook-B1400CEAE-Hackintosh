@@ -1,5 +1,5 @@
 {
-  "comment": "Third-party components used by the daily configuration. Nothing here is redistributed in this repository; scripts/fetch_components.py downloads each file from its upstream release page and verifies the SHA-256.",
+  "comment": "Third-party components used by the daily configuration. Nothing here is redistributed in this repository; scripts/fetch_components.py downloads each file from its upstream release page, or from a file at a fixed tag or commit, and verifies the SHA-256.",
   "macos": "26.7.3 (Tahoe)",
   "components": [
     {

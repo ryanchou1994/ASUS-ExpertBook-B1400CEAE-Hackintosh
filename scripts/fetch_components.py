@@ -2,8 +2,8 @@
 """Download the third-party components listed in manifest/components.json.
 
 This repository does not redistribute any third-party driver or firmware.
-Each file is fetched from its upstream project's official release page and
-checked against the SHA-256 recorded in the manifest.
+Each file is fetched from its upstream project's release page, or from a file
+at a fixed tag or commit, and checked against the SHA-256 recorded in the manifest.
 
 Usage:
     python3 scripts/fetch_components.py --out <download-dir>

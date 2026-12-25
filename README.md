@@ -1,4 +1,4 @@
-# ASUS-ExpertBook-B1400CEAE-Hackintosh (draft)
+# ASUS-ExpertBook-B1400CEAE-Hackintosh
 
 OpenCore configuration and troubleshooting notes for running macOS 26 Tahoe (the author uses 26.7.3) on the ASUS ExpertBook B1400CEAE (Core i7-1165G7 / Iris Xe, Tiger Lake), for people who own this laptop. This repository contains no third-party driver, firmware or Apple file; it provides a download list, SHA-256 hashes and a download script instead.
 
@@ -11,6 +11,10 @@ OpenCore configuration and troubleshooting notes for running macOS 26 Tahoe (the
 | 25 troubleshooting entries, most written as symptom, cause, fix and how it was confirmed; a few only record the symptom and an unresolved conclusion | `docs/PITFALLS.zh-TW.md` (Chinese) |
 | A list of 25 third-party components, 24 of them pinned by SHA-256 and downloaded from upstream release pages or from files at a fixed tag or commit; the assembly script checks that every ACPI table, kext and UEFI driver enabled in the config is present | `manifest/components.json`, `scripts/` |
 | Six hand-written SSDT sources, plus one experimental SSDT that throws the motherboard clock off on the author's laptop and should not be used | `acpi/`, `acpi/experimental/` |
+
+## An alternative: a virtual machine
+
+If your computer runs Windows and has an NVIDIA RTX discrete GPU, you may want to look at [Reims-Go](https://github.com/Nwflower/Reims-Go) first: it runs macOS in a virtual machine inside Windows, so the boot setup stays as it is. The author has not tried it; the following is what its README said on 2026-12-25. It describes itself as in early development, with testing focused on NVIDIA RTX GPUs and macOS 26. AMD GPUs and integrated graphics are "not yet verified", and this laptop has only Intel integrated graphics, so it falls into that group. Its FAQ states that the macOS license permits virtualization only on Apple hardware. The supported range may have changed since; check its README.
 
 ## Installation
 
@@ -66,6 +70,10 @@ Steps to assemble an EFI folder. Run them from the repository root; you need Pyt
 - **The trackpad driver has to be a CI build.** VoodooI2C release 2.9.1 does not support this generation; as of 2026-12, support exists only on master and there has been no release after 2.9.1. CI builds require a GitHub login and expire. The assembly script only warns about a different build.
 - **Not tested:** headphone jack, wired Ethernet; anything not listed in the status table.
 - **The public build itself has not been booted; it was compared byte by byte instead.** A folder assembled from this repository (with the author's own SMBIOS values filled in) was compared file by file with the one the author boots every day: the config differs only by two kernel patches that were already disabled, three SSDTs differ only in the header OEM ID and checksum, and the Wi-Fi driver differs only by the author's own Wi-Fi credentials; all other files are identical.
+
+## Issues
+
+Issues are welcome. The author has only this one laptop, and this configuration was tested on it alone; questions about other models are beyond what the author can help with.
 
 ## License
 

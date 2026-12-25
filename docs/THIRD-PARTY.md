@@ -3,8 +3,8 @@
 This repository contains only our own configuration, ACPI sources, scripts and notes
 (BSD-3-Clause, see `LICENSE`).
 **No third-party driver, firmware or Apple file is redistributed here.**
-`scripts/fetch_components.py` downloads each item below from its upstream release page and
-verifies the SHA-256 recorded in `manifest/components.json`.
+`scripts/fetch_components.py` downloads each item below from its upstream release page, or from a file at a fixed tag or
+commit (`HfsPlus.efi` and `AMFIAnchorInjector`), and verifies the SHA-256 recorded in `manifest/components.json`.
 
 Licenses were read from each upstream repository on 2026-12-08. Check upstream for the current terms.
 
