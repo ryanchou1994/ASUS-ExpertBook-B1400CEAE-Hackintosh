@@ -47,7 +47,7 @@ Steps to assemble an EFI folder. Run them from the repository root; you need Pyt
    ```
 
    `all tables, kexts and drivers referenced by config.plist are present` means every ACPI table, kext and UEFI driver enabled in the config is in place; it does not mean the folder will boot.
-6. Check the assembled `EFI/OC/config.plist` with `Utilities/ocvalidate/ocvalidate` from the OpenCore archive. Do not boot from this folder until your own SMBIOS values are filled in and ocvalidate passes.
+6. Check the assembled `EFI/OC/config.plist` with `Utilities/ocvalidate/ocvalidate` from the OpenCore archive. Do not boot from this folder until your own SMBIOS values are filled in and ocvalidate passes. If you are going to install macOS with it, there is one more step: graphics acceleration is on in this config and was off when the author installed; read section 8 of [docs/INSTALL.md](docs/INSTALL.md) first.
 
 ## Documentation
 

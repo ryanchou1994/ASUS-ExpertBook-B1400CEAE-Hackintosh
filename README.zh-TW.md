@@ -47,7 +47,7 @@
    ```
 
    看到 `all tables, kexts and drivers referenced by config.plist are present`，表示設定裡啟用的 ACPI 表、kext 與 UEFI 驅動都在；不代表這包已經能開機。
-6. 用 OpenCore 壓縮檔裡的 `Utilities/ocvalidate/ocvalidate` 檢查組出來的 `EFI/OC/config.plist`。填好自己的 SMBIOS、ocvalidate 也過了之前，這包不能拿去開機。
+6. 用 OpenCore 壓縮檔裡的 `Utilities/ocvalidate/ocvalidate` 檢查組出來的 `EFI/OC/config.plist`。填好自己的 SMBIOS、ocvalidate 也過了之前，這包不能拿去開機。要拿它裝系統的話還有一步：這份設定的顯示加速是開著的，作者安裝時是關的，先看 [docs/INSTALL.zh-TW.md](docs/INSTALL.zh-TW.md) 第 8 節。
 
 ## 文件導覽
 
@@ -71,7 +71,7 @@
 - **不要加 `-s0ixd3` 開機參數**：淺睡眠驅動的說明建議加它，但在這台上一加，顯示卡每約 10 秒重啟一次。
 - **觸控板驅動要用 CI 建置**：正式版 VoodooI2C 2.9.1 不認這一代晶片，截至 2026-12，支援只合進了 master、2.9.1 之後沒有新的正式版；CI 建置要登入 GitHub 才下載得到，過一段時間會失效。組裝腳本遇到不同的建置只提醒、不擋。
 - **沒測過的項目**：耳機孔、有線網路；狀態表沒列的項目都沒測過。
-- **公開版本身沒有拿去開機過，改做逐位元比對**：照本倉庫組出的整包（填入作者自己的序號），跟作者日常開機用的那包逐檔比過——設定只差兩條本來就停用的核心修補，3 份 SSDT 只差檔頭作者欄與校驗碼，Wi-Fi 驅動只差作者自己的 Wi-Fi 帳密，其餘檔案相同。
+- **公開版本身沒有拿去開機過，改做逐位元比對**：照本倉庫組出的整包（填入作者自己的序號），跟作者日常開機用的那包逐檔比過——設定只差兩條本來就停用的核心修補，3 份 SSDT 只差檔頭的 OEM ID 欄與校驗碼，Wi-Fi 驅動只差作者自己的 Wi-Fi 帳密，其餘檔案相同。
 
 ## 回報問題
 

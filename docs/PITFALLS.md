@@ -26,8 +26,8 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 
 - Symptom: verbose shows `[\_SB_.PC00.XHCI.RHUB.HS10] Namespace lookup failure` and `[DSDT] table load failed`, and after that a lot of devices cannot be found.
 - Cause: the OEM DSDT declares USB port `HS10` inside a conditional block, then references it unconditionally later. Linux and Windows tolerate this; macOS does not.
-- Fix: an OpenCore `ACPI → Patch` changes that `Scope` to `If` (one byte).
-- Known side effect: the boot log has one `ACPI Error: Method parse/execution failed [\] … AE_TYPE` every time. It does not affect use, and it has not been cleared yet.
+- Fix: an OpenCore `ACPI → Patch` changed that `Scope` to `If` (one byte) at the time. The config now contains the later, improved version; see entry 21.
+- Known side effect: the boot log has one `ACPI Error: Method parse/execution failed [\] … AE_TYPE` every time. It does not affect use. It had not been cleared at the time; it was cleared later, in entry 21.
 
 ### 2. A few minutes after boot it stops, or the installer disk cannot be found (the prohibitory symbol appears): it was actually the clock going backwards
 
@@ -85,8 +85,8 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 
 ### 10. The brightness hotkeys do nothing: the notification is blocked by a variable macOS never fills in
 
-- How it was found: decompiling the DSDT. EC events `_Q0E` / `_Q0F` call `BRTN(0x87／0x86)`, but `BRTN` notifies the display device only when `(DIDX & 0x0F0F) == 0x0400`. `DIDX` is filled only when the OS calls the GPU's `_DOD`, and macOS does not call it. `ioreg` showing `DD1F@1f` (`_ADR` still at the default) corroborates this.
-- Fix: OpenCore renames `_Q0E` / `_Q0F` to `XQ0E` / `XQ0F`, and a hand-written SSDT-BRTK directly does `Notify (\_SB.PC00.GFX0.DD1F, 0x87／0x86)` under macOS. BrightnessKeys already falls back to listening to `DD1F` when it cannot find an LCD-type panel.
+- How it was found: decompiling the DSDT. EC events `_Q0E` / `_Q0F` call `BRTN(0x87/0x86)`, but `BRTN` notifies the display device only when `(DIDX & 0x0F0F) == 0x0400`. `DIDX` is filled only when the OS calls the GPU's `_DOD`, and macOS does not call it. `ioreg` showing `DD1F@1f` (`_ADR` still at the default) corroborates this.
+- Fix: OpenCore renames `_Q0E` / `_Q0F` to `XQ0E` / `XQ0F`, and a hand-written SSDT-BRTK directly does `Notify (\_SB.PC00.GFX0.DD1F, 0x87/0x86)` under macOS. BrightnessKeys already falls back to listening to `DD1F` when it cannot find an LCD-type panel.
 - AsusSMC was not used: the last version is from 2020, it requires patching the DSDT yourself, and there are no compatibility reports for recent macOS versions.
 
 ### 11. Bluetooth turns itself off after it is turned on: two NVRAM keys were missing
@@ -157,7 +157,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 
 ### 22. The lid-wake patch throws the motherboard clock off
 - Observed (the two boots with entry 20's `SSDT-LIDWAKE` added): on every wake the system time is off by about 6 minutes, one time fast and one time slow. It was also fast by a full 79 hours, and slow by 16 hours (this also happened while awake). The scheduled wake set before sleep was also often not written to the hardware, and it slept 47–63 minutes before some other event woke it. "Woken by RTC/Alarm after only 10 seconds of sleep" also appeared only on this kind of boot.
-- macOS cannot correct it back by itself: timed receives the correct time but decides it is "not in the trusted range" and drops it (`does not match current clamp, discarding`). It takes a manual `sudo sntp -sS time.apple.com`. And if the clock jumps backwards on wake, the kernel counts that stretch of sleep as 0 seconds and does not set it back (`defaulting sleep time to zero`), so backwards jumps are silently swallowed so the number of backwards jumps you observe is lower than the real number.
+- macOS cannot correct it back by itself: timed receives the correct time but decides it is "not in the trusted range" and drops it (`does not match current clamp, discarding`). It takes a manual `sudo sntp -sS time.apple.com`. And if the clock jumps backwards on wake, the kernel counts that stretch of sleep as 0 seconds and does not set it back (`defaulting sleep time to zero`), so backwards jumps are silently swallowed, and the number of backwards jumps you observe is lower than the real number.
 - How it was confirmed: ① the correct time from the sample timed dropped is still printed in the system log (Apple epoch seconds + 978307200 = Unix seconds); subtract the log timestamp from it and that is the time error on each wake. ② the CPU timer (TSC) cycle count that S0ixStandby records on every wake = the actual sleep length, which does not depend on the clock chip; compare it with the sleep length computed from the clock chip. On boots with `SSDT-LIDWAKE` removed: the difference between the two stays at 8–14 seconds (= the act of falling asleep itself). Across 138 rounds over two nights, there was not a single jump.
 - What changed it was not found: drivers on the macOS side whose source can be read were all ruled out (S0ixStandby touches the clock chip only for `s0ixtrace` / `-s0ixacnortc`; VirtualSMC reads `CLKT` and only reads, it does not write). Presumably the firmware touches it while handling EC events during sleep. The conclusion only goes as far as "trouble when it is added, fine when it is removed" (two boots against two boots). The mechanism is not verified.
 
@@ -170,7 +170,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 - Tried and it did not work: writing a `com.apple.loginwindow PowerButton` dictionary in the user settings (`debounce 0`) — the system did not pick it up. Not tried: a system-level setting, finding the real key name, changing the way ACPI sends the power button.
 
 ### 25. A scheduled wake is occasionally not written to the hardware
-- On about 15 % of sleeps, the kernel schedules the next wake (`PMRD: next alarm`) but the clock driver does not write it to the hardware (there is no `RTC: Alarm` line). Under the normal config, a USB (XDCI) background short wake always comes within a few minutes, it is written when the machine goes back to sleep, and it still wakes on time. It does not affect use, but automated tests should expect it.
+- On about 15 % of sleeps, the kernel schedules the next wake (`PMRD: next alarm`) but the clock driver does not write it to the hardware (there is no `RTC: Alarm` line). Under the normal config, a USB (XDCI) background short wake always comes within 9 minutes, it is written when the machine goes back to sleep, and it still wakes on time. It does not affect use, but automated tests should expect it.
 
 ## Tools and methods along the way
 

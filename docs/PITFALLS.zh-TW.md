@@ -26,8 +26,8 @@
 
 - 症狀：verbose 出現 `[\_SB_.PC00.XHCI.RHUB.HS10] Namespace lookup failure`、`[DSDT] table load failed`，之後一堆裝置找不到。
 - 原因：原廠 DSDT 把 USB 埠 `HS10` 宣告在條件區塊裡，後面卻無條件引用。Linux／Windows 容忍，macOS 不容忍。
-- 修法：OpenCore `ACPI → Patch` 把那個 `Scope` 改成 `If`（一個位元組）。
-- 已知後遺症：開機紀錄每次有一筆 `ACPI Error: Method parse/execution failed [\] … AE_TYPE`，不影響使用，尚未清掉。
+- 修法：OpenCore `ACPI → Patch` 當時把那個 `Scope` 改成 `If`（一個位元組）。現在設定裡放的是後來改良的版本，見第 21 條。
+- 已知後遺症：開機紀錄每次有一筆 `ACPI Error: Method parse/execution failed [\] … AE_TYPE`，不影響使用。當時還沒清掉，後來在第 21 條清掉了。
 
 ### 2. 開機幾分鐘後停住、或找不到安裝碟（畫面出現禁止符號）：其實是時脈倒退
 
@@ -170,7 +170,7 @@
 - 試過沒用：在使用者設定寫 `com.apple.loginwindow PowerButton` 字典（`debounce 0`）——系統沒吃到。未試：系統層設定、找出真正的鍵名、改電源鍵的 ACPI 送法。
 
 ### 25. 定時喚醒偶爾沒寫進硬體
-- 約 15 % 的入睡，核心排了下一次喚醒（`PMRD: next alarm`）但時鐘驅動沒寫進硬體（沒有 `RTC: Alarm` 那行）。正常設定下都會在幾分鐘內被 USB（XDCI）背景短醒，回睡時寫進去，照樣準時醒；不影響使用，但做自動化測試要預期它。
+- 約 15 % 的入睡，核心排了下一次喚醒（`PMRD: next alarm`）但時鐘驅動沒寫進硬體（沒有 `RTC: Alarm` 那行）。正常設定下都會在 9 分鐘內被 USB（XDCI）背景短醒，回睡時寫進去，照樣準時醒；不影響使用，但做自動化測試要預期它。
 
 ## 過程中的工具與手法
 

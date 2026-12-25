@@ -6,6 +6,9 @@ This repository contains only our own configuration, ACPI sources, scripts and n
 `scripts/fetch_components.py` downloads each item below from its upstream release page, or from a file at a fixed tag or
 commit (`HfsPlus.efi` and `AMFIAnchorInjector`), and verifies the SHA-256 recorded in `manifest/components.json`.
 
+VoodooI2C is the exception: it is listed as a manual download and is not fetched or hash-checked by the script
+(see `manifest/components.json`).
+
 Licenses were read from each upstream repository on 2026-12-08. Check upstream for the current terms.
 
 | Component | Version used | Upstream (GitHub) | License |
@@ -20,7 +23,7 @@ Licenses were read from each upstream repository on 2026-12-08. Check upstream f
 | WhateverXe Graphics (installer) | 0.4.6 | b00t0x/WhateverXe-Graphics | not detected by GitHub; see upstream |
 | AppleALC | 1.9.8 | acidanthera/AppleALC | BSD-3-Clause |
 | SimpleHDA | 1.0.2 | laobamac/SimpleHDA | no LICENSE file at the repository root (see its `NOTICE.md` and `Licenses/`); bundles Apple binaries |
-| TGLDmic (kext and HAL plug-in) | 0.5.0 | labrouss/TGLDmic | BSD-3-Clause |
+| TGLDmic (kext and HAL plug-in) | 0.5.0 | labrouss/TGLDmic | BSD-3-Clause; the Intel firmware it bundles has its own license (`firmware/LICENCE.Intel` upstream) |
 | BrightnessKeys | 1.0.3 | acidanthera/BrightnessKeys | BSD-3-Clause |
 | IntelBluetoothFirmware, IntelBTPatcher | 2.4.0 | OpenIntelWireless/IntelBluetoothFirmware | GPL-3.0 |
 | BlueToolFixup | 2.7.2 | acidanthera/BrcmPatchRAM | GPL-2.0 |

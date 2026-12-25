@@ -70,6 +70,7 @@ python3 scripts/assemble_efi.py \
 - 作者安裝時用的是更早、元件較少的設定，上面這幾項當時都是關的，進桌面後才打開。拿本倉庫這份設定、只把這幾項關掉去安裝，沒有實際測過。
 - 作者安裝當時那份設定裡，這幾項的值是：`Kernel → Add` 裡 WhateverXe、AMFIAnchor、AMFIAnchorInjector 三個 kext 的 `Enabled` 是 `false`；boot-args 沒有 `-allow3d -disablegfxfirmware -igfxdvmt`；`csr-active-config` 是 `00000000`；內顯（`DeviceProperties → Add` 的 `PciRoot(0x0)/Pci(0x2,0x0)`）沒有 `framebuffer-patch-enable`、`framebuffer-stolenmem` 這兩個屬性。要照作者的做法，就把組出來的 `EFI/OC/config.plist` 這幾項改成這樣再去安裝，進桌面後照第 10 節改回來。
 - 安裝階段要上網的話，可以在 `itlwm.kext/Contents/Info.plist` 的 `WiFiConfig` 填自己的 Wi-Fi，或裝好後再用 HeliPort 連；填了帳密的那個檔不要提交。
+- 這份設定檔另外三點，作者日常那份也是這樣：檔案開頭四行 `#WARNING` 是 OpenCore 範本留下的字樣，不影響載入；`Kernel → Emulate` 的 `Cpuid1Data`／`Cpuid1Mask` 把 CPU 識別碼偽裝成 Ice Lake（`0x0706E5`）；`Misc → Security` 的 `BlacklistAppleUpdate` 是 `true`。
 
 ## 9. 開機安裝
 
