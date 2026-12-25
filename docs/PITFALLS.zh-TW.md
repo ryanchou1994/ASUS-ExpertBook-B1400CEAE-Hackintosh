@@ -29,7 +29,7 @@
 - 修法：OpenCore `ACPI → Patch` 把那個 `Scope` 改成 `If`（一個位元組）。
 - 已知後遺症：開機紀錄每次有一筆 `ACPI Error: Method parse/execution failed [\] … AE_TYPE`，不影響使用，尚未清掉。
 
-### 2. 開機幾分鐘後停住、或找不到安裝碟（🚫）：其實是時脈倒退
+### 2. 開機幾分鐘後停住、或找不到安裝碟（畫面出現禁止符號）：其實是時脈倒退
 
 - 症狀：有時停在使用者層、有時 USB 讀碟錯誤無限重試、有時進到蘋果標誌後幾分鐘凍住。圖形畫面下當機不會顯示錯誤。
 - 怎麼發現：回 Linux 從 `/sys/firmware/efi/efivars/AAPL,PanicInfo*` 解出 macOS 的當機紀錄（7 bit 一個字元的位元流），內容是 `assertion failed: now >= *pkt_enq_time`。

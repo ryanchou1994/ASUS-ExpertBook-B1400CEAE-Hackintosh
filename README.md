@@ -1,5 +1,7 @@
 # ASUS-ExpertBook-B1400CEAE-Hackintosh
 
+[繁體中文](README.zh-TW.md)
+
 OpenCore configuration and troubleshooting notes for running macOS 26 Tahoe (the author uses 26.7.3) on the ASUS ExpertBook B1400CEAE (Core i7-1165G7 / Iris Xe, Tiger Lake), for people who own this laptop. This repository contains no third-party driver, firmware or Apple file; it provides a download list, SHA-256 hashes and a download script instead.
 
 ## Highlights
@@ -7,8 +9,8 @@ OpenCore configuration and troubleshooting notes for running macOS 26 Tahoe (the
 | What you get | Where |
 |---|---|
 | A de-identified copy of the author's daily OpenCore 1.0.8 configuration: the four SMBIOS identity fields are reset to the placeholders from OpenCore's sample, and two kernel patches that were already disabled are removed | `config/config.plist`, `config/SMBIOS.md`, `docs/THIRD-PARTY.md` |
-| A status table of what works and which component it relies on; anything not listed was not tested | `docs/STATUS.zh-TW.md` (Chinese) |
-| 25 troubleshooting entries, most written as symptom, cause, fix and how it was confirmed; a few only record the symptom and an unresolved conclusion | `docs/PITFALLS.zh-TW.md` (Chinese) |
+| A status table of what works and which component it relies on; anything not listed was not tested | `docs/STATUS.md` |
+| 25 troubleshooting entries, most written as symptom, cause, fix and how it was confirmed; a few only record the symptom and an unresolved conclusion | `docs/PITFALLS.md` |
 | A list of 25 third-party components, 24 of them pinned by SHA-256 and downloaded from upstream release pages or from files at a fixed tag or commit; the assembly script checks that every ACPI table, kext and UEFI driver enabled in the config is present | `manifest/components.json`, `scripts/` |
 | Six hand-written SSDT sources, plus one experimental SSDT that throws the motherboard clock off on the author's laptop and should not be used | `acpi/`, `acpi/experimental/` |
 
@@ -18,7 +20,7 @@ If your computer runs Windows and has an NVIDIA RTX discrete GPU, you may want t
 
 ## Installation
 
-The configuration hides the internal NVMe and SATA drives with `class-code`; the author installed macOS on an external USB SSD and left the original system untouched. Step-by-step instructions are in [docs/INSTALL.zh-TW.md](docs/INSTALL.zh-TW.md) (Chinese). The order is: create the installer → BIOS and boot order → download third-party components → compile the SSDTs → generate your own SMBIOS → assemble the EFI → boot and install → packages to install after macOS is up.
+The configuration hides the internal NVMe and SATA drives with `class-code`; the author installed macOS on an external USB SSD and left the original system untouched. Step-by-step instructions are in [docs/INSTALL.md](docs/INSTALL.md). The order is: create the installer → BIOS and boot order → download third-party components → compile the SSDTs → generate your own SMBIOS → assemble the EFI → boot and install → packages to install after macOS is up.
 
 ## Quick Start
 
@@ -51,9 +53,9 @@ Steps to assemble an EFI folder. Run them from the repository root; you need Pyt
 
 | If you want to | Read |
 |---|---|
-| Install from scratch | [docs/INSTALL.zh-TW.md](docs/INSTALL.zh-TW.md) (Chinese) |
-| Check whether a feature works | [docs/STATUS.zh-TW.md](docs/STATUS.zh-TW.md) (Chinese) |
-| Look up a problem the author already ran into | [docs/PITFALLS.zh-TW.md](docs/PITFALLS.zh-TW.md) (Chinese) |
+| Install from scratch | [docs/INSTALL.md](docs/INSTALL.md) |
+| Check whether a feature works | [docs/STATUS.md](docs/STATUS.md) |
+| Look up a problem the author already ran into | [docs/PITFALLS.md](docs/PITFALLS.md) |
 | Generate your own SMBIOS identity fields | [config/SMBIOS.md](config/SMBIOS.md) (Chinese and English) |
 | Check versions, sources and licenses of third-party components | [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md) (English), [manifest/components.json](manifest/components.json) |
 | Compare two configs, decode macOS panic logs from Linux, run sleep/wake test loops | [tools/](tools/) (usage at the top of each file, in Chinese) |

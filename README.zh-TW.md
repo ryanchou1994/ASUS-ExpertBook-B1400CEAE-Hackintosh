@@ -1,6 +1,6 @@
 # ASUS-ExpertBook-B1400CEAE-Hackintosh
 
-> 本文為方便閱讀的中文版，以英文版為準。
+> 本文為方便閱讀的中文版，以[英文版](README.md)為準。
 
 讓 ASUS ExpertBook B1400CEAE（Core i7-1165G7／Iris Xe，Tiger Lake）開機進 macOS 26 Tahoe（作者用 26.7.3）的 OpenCore 設定與踩坑紀錄，給手上有這台筆電的人。本倉庫不收任何第三方驅動、韌體或 Apple 的檔案，只給下載清單、SHA-256 與下載腳本。
 
