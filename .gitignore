@@ -16,3 +16,5 @@ config.local.plist
 .DS_Store
 __pycache__/
 *.pyc
+# compiled SSDTs (build them from acpi/*.dsl)
+*.aml

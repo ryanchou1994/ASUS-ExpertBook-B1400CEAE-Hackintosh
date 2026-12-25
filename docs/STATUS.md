@@ -54,17 +54,17 @@ This firmware's S3 is itself broken (it also cannot wake under Linux), so this w
 ## Known issues
 
 1. **The physical trackpad press does nothing.** Tap-to-click works (after login). A newer VoodooI2C master build was tried, and interrupt mode was tried; the result is the same either way. Will not fix.
-2. **When the screen is dark or the laptop is asleep, touching the trackpad does not wake it.** Press a key. DeepIdleInputWake does not recognize this trackpad (presumably the device name `ETPD` is not in its auto-detection list; not verified). Will not fix.
+2. **When the screen is dark or the laptop is asleep, touching the trackpad does not wake it.** Press a key. With the screen dark, this happens even right after boot with no sleep in between, so it is unrelated to light sleep; the cause is unresolved (pitfall 19). While asleep, the inference is that DeepIdleInputWake does not recognize this trackpad (its device name `ETPD` is not in the auto-detection list, and the plugin's trackpad fields are all 0); not verified (pitfall 23). Will not fix.
 3. **A short press of the power button while awake does not put the laptop to sleep.** The system receives it, but press and release arrive almost at the same moment and are ignored as an accidental touch. Will not fix. To sleep, use the menu or close the lid.
 4. **Opening the lid does not wake the laptop.** Press the power button or a key. `acpi/experimental/SSDT-LIDWAKE.dsl` can wake the laptop when the lid opens, but on this laptop it throws the motherboard clock off (off by a few minutes on every wake; it has been off by tens of hours), so it is not in the config.
 5. **The headphone jack has not been tested.**
 6. **About 15 % of scheduled wakes are not written to the hardware.** Every one of them was made up by a background short wake within 9 minutes, and the laptop still woke on time. No effect on use. Expect it in automated tests.
 7. **Do not add the `-s0ixd3` boot argument.** On this laptop, once it is added, the GPU restarts about every 10 seconds.
-8. **Sleep on battery with the lid closed does not last long.** Measured once: it fell asleep at 100 %, then the hourly background short wakes recorded the charge as 100 %, 100 %, 83 %, 65 %, 46 %, 27 %. The next scheduled short wake never showed up, and on reboot the system recorded one "failure during sleep" (the typical record of power being cut because the battery is empty). The later stretch (83 %→27 %) works out to about 18 % per hour, about the same as idle power use while awake. From falling asleep to the last record it is about 14 % per hour (the first two records still showed 100 %, which may be a retained value the system displays; not verified). Presumably related to not having reached the deepest power-saving state (S0ix 0 %); not verified. Shut it down to take it out, or sleep on AC power.
+8. **Sleep on battery with the lid closed does not last long.** Measured once: it fell asleep at 100 %, then the hourly background short wakes recorded the charge as 100 %, 100 %, 83 %, 65 %, 46 %, 27 %. The next scheduled short wake never showed up, and on reboot the system recorded one "failure during sleep" (the typical record of power being cut because the battery is empty). The later stretch (83 %→27 %) works out to about 18 % per hour, about the same as idle power use while awake. From falling asleep to the last record it is about 14 % per hour (the first two records still showed 100 %, which may be a retained value the system displays; not verified). Presumably related to not having reached the deepest power-saving state (S0ix 0 %); not verified. Shut it down before carrying it around, or let it sleep on AC power.
 
 ## Performance
 
-Geekbench 6.7.0: single-core 1689 / multi-core 3744 (on AC power, package power about 12W, single-channel memory). The power cap is the firmware adjusting it: about 15W on battery, about 12W while plugged in and charging.
+Geekbench 6.7.0: single-core 1689 / multi-core 3744 (on AC power, package power about 12W, single-channel memory). The power cap is set by the firmware: about 15W on battery, about 12W while plugged in and charging.
 
 ## Other
 

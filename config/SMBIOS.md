@@ -24,7 +24,22 @@
 
 # SMBIOS: generate your own four values
 
-The four fields above ship as the placeholder values from OpenCore's `Sample.plist`. Generate your own
-for `MacBookPro16,2` with `macserial` (bundled with OpenCore) or GenSMBIOS, and write them into the
-assembled copy of `config.plist` (for example with `scripts/assemble_efi.py --serial … --mlb … --uuid … --rom …`).
-Never commit or post a `config.plist` that contains your real values.
+Four fields under `PlatformInfo → Generic` in `config.plist` ship as the placeholder values from OpenCore's `Sample.plist` and **must not be used as they are**:
+
+| Field | Placeholder here | What you fill in |
+|---|---|---|
+| `SystemSerialNumber` | `W00000000001` | A serial number you generate |
+| `MLB` | `M0000000000000001` | The board serial generated as a pair with the serial number |
+| `SystemUUID` | `00000000-0000-0000-0000-000000000000` | A UUID you generate |
+| `ROM` | `112233445566` | 6 bytes, generally the MAC address of your own network card |
+
+`SystemProductName` is `MacBookPro16,2`; choose this model when generating the serial.
+
+How (either one):
+
+- `Utilities/macserial/macserial` from the OpenCore release archive
+- [corpnewt/GenSMBIOS](https://github.com/corpnewt/GenSMBIOS)
+
+Then write the values into the assembled config with `scripts/assemble_efi.py --serial … --mlb … --uuid … --rom …`, or edit the assembled `EFI/OC/config.plist` directly.
+
+**Never commit or post a `config.plist` that contains your real values**: these four values identify your machine.

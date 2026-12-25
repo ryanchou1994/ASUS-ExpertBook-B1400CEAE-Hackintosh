@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """印出 OpenCore config.plist 的重點（比對兩份設定時用）。不印 PlatformInfo 的序號類欄位。
 用法：python3 dump_config.py <config.plist>"""
 import plistlib,sys,binascii

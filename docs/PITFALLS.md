@@ -97,7 +97,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 ### 12. Once it sleeps it cannot wake: this firmware's S3 is itself broken
 
 - Symptom: after macOS idle auto-sleep it cannot be woken. After reboot the log says `Failure during sleep: 0x1F : EFI/Bootrom Failure after last point of entry to sleep`.
-- How it was confirmed this is not macOS's fault: back in Linux, `rtcwake -m mem` was used to test them separately. `s2idle` woke normally at 30 seconds. `deep` (S3) could not be woken by the alarm or by the power button. The firmware FADT indicates Low Power S0 Idle. This is a Modern Standby machine; S3 is only declared in addition.
+- How it was confirmed this is not macOS's fault: back in Linux, `rtcwake -m mem` was used to test them separately. `s2idle` woke normally at 30 seconds. `deep` (S3) could not be woken by the alarm or by the power button. The firmware FADT indicates Low Power S0 Idle. This is a Modern Standby machine; S3 is declared as well, but only nominally.
 - Temporary measure at the time: `pmset -a sleep 0 disablesleep 1 standby 0` (later switched to light sleep; see entry 13).
 
 ### 13. Switched to light sleep (Deep Idle): three hurdles
@@ -128,7 +128,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 ### 17. The processor power cap
 
 - Package power at full load: about 15W on battery, about 12W while plugged in and charging, with no short-term spike. Under Linux the firmware limits read as 12W long-term / 25W short-term, and the cooling, as measured, can sustain about 22–25W.
-- Reading: the cap is the firmware adjusting it, not macOS failing to set it.
+- Interpretation: the cap is set by the firmware, not macOS failing to set it.
 - Geekbench 6.7.0 (about 12W on AC power, single-channel memory): single-core 1689, multi-core 3744.
 
 ### 18. "Shutdown is very slow" is actually the boot menu waiting for someone
@@ -136,11 +136,11 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 - Every shutdown leaves a `shutdown_stall_….shutdownStall`. It looks as if some program is holding shutdown up. That is a record of "if shutdown takes more than 2 seconds, automatically sample for 1 second" (spindump format; `spindump -i` can turn it into text). It does not mean the stall was long.
 - Measured: from the reboot command to the next kernel boot, about 43 seconds (including 5 seconds of menu countdown). It had seemed to stall for a minute and a half. It was actually the menu not counting down, waiting for someone to press a key (entry 14).
 
-### 19. When the screen is dark, the trackpad does not wake the screen (corrected on 12/04: it is not "broken after wake")
+### 19. When the screen is dark, the trackpad does not wake the screen (corrected on 2026-12-04: it is not "broken after wake")
 
 - Observed: while the screen is dark, moving on the trackpad, the system receives no events (`HIDIdleTime` does not return to zero) and the screen does not light. After a key lights the screen, the trackpad is normal immediately. It is the same right after boot, having never slept. It is unrelated to light sleep.
-- What went wrong: the several tests on 12/03 were all done while the screen was dark, and it was mistaken for "after one sleep the trackpad is broken on wake, and only a reboot restores it". Interrupt mode and polling mode were also tested once each to rule that out. When testing an input device, light the screen with the keyboard first and then touch the trackpad. Only then can you tell "the device is dead" from "it cannot wake the screen".
-- A separate problem: a physical press click (press until it clicks) does not work. Tap-to-click works (not on the login screen; only after login). Tested on 12/06: on the login screen (it has not yet read the user's "Force Click" setting) the press also does nothing → the setting is not swallowing the click. Switching to VoodooI2C master `1b660b65` (including the VoodooI2CHID "turn on button reporting" update) still has no effect. Switching to interrupt mode also has no effect. The trackpad descriptor contains `Primary Button Element`. Unresolved; listed as a known limitation.
+- What went wrong: the several tests on 2026-12-03 were all done while the screen was dark, and it was mistaken for "after one sleep the trackpad is broken on wake, and only a reboot restores it". Interrupt mode and polling mode were also tested once each to rule that out. When testing an input device, light the screen with the keyboard first and then touch the trackpad. Only then can you tell "the device is dead" from "it cannot wake the screen".
+- A separate problem: a physical press click (press until it clicks) does not work. Tap-to-click works (not on the login screen; only after login). Tested on 2026-12-06: on the login screen (it has not yet read the user's "Force Click" setting) the press also does nothing → the setting is not swallowing the click. Switching to VoodooI2C master `1b660b65` (including the VoodooI2CHID "turn on button reporting" update) still has no effect. Switching to interrupt mode also has no effect. The trackpad descriptor contains `Primary Button Element`. Unresolved; listed as a known limitation.
 
 ### 20. Opening the lid does not wake it: the lid device needs `_PRW`
 
@@ -148,7 +148,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 - Did not work: S0ixStandby's `-s0ixecwake` boot argument (opening the lid still does not wake it; the reference project had the same result on an HP 840 G8).
 - Did work: add `_PRW` to LID, pointing at the EC's wake line (`EC0._GPE` = 0x6E), adapted from S0ixStandby's `SSDT-LIDWAKE`. Tested: opening the lid wakes it, logged as `due to LID/HID Activity`, `GPE 0x6e (EC)`.
 - Upstream warning: on AC power, every EC event may wake the machine. On one HP, the GPU locked up the next time it slept.
-- **Confirmed on 12/05: after this was added on this laptop, the motherboard clock gets thrown off. It is not put into the daily config** (see entry 22).
+- **Confirmed on 2026-12-05: after this was added on this laptop, the motherboard clock gets thrown off. It is not put into the daily config** (see entry 22).
 
 ### 21. The `AE_TYPE` left by the HS10 patch: fill the space with 20 `LNot`s
 
@@ -157,7 +157,7 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 
 ### 22. The lid-wake patch throws the motherboard clock off
 - Observed (the two boots with entry 20's `SSDT-LIDWAKE` added): on every wake the system time is off by about 6 minutes, one time fast and one time slow. It was also fast by a full 79 hours, and slow by 16 hours (this also happened while awake). The scheduled wake set before sleep was also often not written to the hardware, and it slept 47–63 minutes before some other event woke it. "Woken by RTC/Alarm after only 10 seconds of sleep" also appeared only on this kind of boot.
-- macOS cannot correct it back by itself: timed receives the correct time but decides it is "not in the trusted range" and drops it (`does not match current clamp, discarding`). It takes a manual `sudo sntp -sS time.apple.com`. And if the clock jumps backwards on wake, the kernel counts that stretch of sleep as 0 seconds and does not set it back (`defaulting sleep time to zero`), so backwards jumps are silently swallowed and the number of times you see runs low.
+- macOS cannot correct it back by itself: timed receives the correct time but decides it is "not in the trusted range" and drops it (`does not match current clamp, discarding`). It takes a manual `sudo sntp -sS time.apple.com`. And if the clock jumps backwards on wake, the kernel counts that stretch of sleep as 0 seconds and does not set it back (`defaulting sleep time to zero`), so backwards jumps are silently swallowed so the number of backwards jumps you observe is lower than the real number.
 - How it was confirmed: ① the correct time from the sample timed dropped is still printed in the system log (Apple epoch seconds + 978307200 = Unix seconds); subtract the log timestamp from it and that is the time error on each wake. ② the CPU timer (TSC) cycle count that S0ixStandby records on every wake = the actual sleep length, which does not depend on the clock chip; compare it with the sleep length computed from the clock chip. On boots with `SSDT-LIDWAKE` removed: the difference between the two stays at 8–14 seconds (= the act of falling asleep itself). Across 138 rounds over two nights, there was not a single jump.
 - What changed it was not found: drivers on the macOS side whose source can be read were all ruled out (S0ixStandby touches the clock chip only for `s0ixtrace` / `-s0ixacnortc`; VirtualSMC reads `CLKT` and only reads, it does not write). Presumably the firmware touches it while handling EC events during sleep. The conclusion only goes as far as "trouble when it is added, fine when it is removed" (two boots against two boots). The mechanism is not verified.
 
@@ -181,9 +181,9 @@ Each entry is formatted as: **symptom → cause → fix → how it was confirmed
 - **On this version of macOS, when the developer tools are not installed:** `strings`, `git` and `/usr/bin/python3` trigger an install dialog. Do not use them there.
 - **After ssh into macOS, do not type `log` directly:** zsh has a builtin named `log` that shadows `/usr/bin/log` (it reports `too many arguments`). Use `/bin/sh` for scripts, or write the full path.
 - **Telling whether the system received the input:** read `HIDIdleTime` from `ioreg -c IOHIDSystem` every second. Zero means there was input. powerd's `UserIsActive` assertion message names the device (`service:… product:…`).
-- **The temporary directory gets wiped:** after the main machine reboots, the temporary area is completely empty. Tools and config copies have to be kept somewhere that does not get wiped.
+- **The temporary directory gets wiped:** after the computer you work from (not this laptop) reboots, its temporary area is completely empty. Tools and config copies have to be kept somewhere that does not get wiped.
 - **Reading sleep/wake tests:** each round, take the events "after this round's start" from `pmset -g log`. Two traps: ① the end of the file has a large assertion summary, and new events are inserted before it, so taking "after a line number" gets a blank (a false pass). ② after the clock has run fast and then been corrected, the log still contains events dated in the future. Add an upper bound of "now + 60 seconds", or every round is misread as an early wake.
-- **Rebooting remotely:** `sudo -n shutdown` asks for a password (even if the same connection just ran `sudo -v`). Use `sudo -S`. A background job set from remote to run `pmset sleepnow` after 90 seconds never started (the cause was not investigated). This was changed to timing on the Mac side and then sending the command.
+- **Rebooting remotely:** `sudo -n shutdown` asks for a password (even if the same connection just ran `sudo -v`). Use `sudo -S`. A background job set from remote to run `pmset sleepnow` after 90 seconds never started (the cause was not investigated). This was changed to timing on the controlling computer and then sending the command.
 - **Telling from remote whether it is asleep:** while asleep, Wi-Fi goes off with it. No ping reply = asleep. Network wake (magic packet) cannot wake this laptop.
 
 ## Third-party components used, and their sources
@@ -201,6 +201,6 @@ The full list of licenses and download locations is in [THIRD-PARTY.md](THIRD-PA
 | IntelBluetoothFirmware / IntelBTPatcher | 2.4.0 | OpenIntelWireless | |
 | BlueToolFixup | 2.7.2 | acidanthera/BrcmPatchRAM | |
 | itlwm / HeliPort | 2.3.0 / 1.5.0 | OpenIntelWireless | |
-| S0ixStandby | 0.6.11 (prerelease) | labrouss/S0ixStandby | For light sleep (enabled starting 12/03); SSDT-LIDWAKE was also adapted from this project |
-| DeepIdleInputWake | 1.1.1 | labrouss/S0ixStandby release v0.6.19 attachment | Keyboard wake (enabled starting 12/06, entry 23) |
+| S0ixStandby | 0.6.11 (prerelease) | labrouss/S0ixStandby | For light sleep (enabled starting 2026-12-03); SSDT-LIDWAKE was also adapted from this project |
+| DeepIdleInputWake | 1.1.1 | labrouss/S0ixStandby release v0.6.19 attachment | Keyboard wake (enabled starting 2026-12-06, entry 23) |
 | Two kernel patches (non-monotonic time panic) | — | taken from xiananliu/g83-11gen-hackintosh-tahoe-efi | Borrowed at the start, and disabled after CpuTscSync was added. After they were disabled, that kind of panic did not appear again across 138 sleep/wake rounds over two nights. This repository's config does not contain these two |

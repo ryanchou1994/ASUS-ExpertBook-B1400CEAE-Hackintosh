@@ -9,13 +9,13 @@ A write-up of the steps the author used to install macOS 26 onto an external USB
 - This laptop has only one USB-C port, and it is the charging port: plug the external drive into USB-A, otherwise that is the same as unplugging the charger.
 - A Mac: the author used it to make the installer disk (step 2).
 - A computer that can run Python 3 and that has `unzip`: to run the download and assembly scripts.
-- iasl (acpica-tools): for compiling the SSDTs. The author's Mac does not have a toolchain installed. It was installed for use in a throwaway container on another Linux machine.
+- iasl (acpica-tools): for compiling the SSDTs. The author keeps the Mac free of toolchains and ran iasl in a throwaway container on a separate Linux machine instead.
 
 ## 2. Making the installer disk
 
 - On the Mac, the author used Apple's `createinstallmedia` to make a full offline installer disk (macOS 26.7.3).
 - A recovery image was tried first, but installing from a recovery image needs a network connection. The author could not connect a network cable at the time, and only then switched to an offline disk.
-- The external SSD is split into four parts: EFI (holds OpenCore), a 2G part for files needed after the system is installed, a 24G part for the installer, and the rest for macOS. Pitfall 4 suggests keeping two OpenCore setups on the external drive (main / minimal). The author put the minimal one on that 2G partition.
+- The external SSD is split into four partitions: EFI (holds OpenCore), a 2 GB partition for files needed after the system is installed, a 24 GB partition for the installer, and the rest for macOS. Pitfall 4 suggests keeping two OpenCore setups on the external drive (main / minimal). The author put the minimal one on that 2 GB partition.
 
 > The author's verbatim commands from then were not kept (how the installer was downloaded, the full `createinstallmedia` command line, and the tool used to partition). They are not filled in from memory here. For downloading the installer and for how to use `createinstallmedia`, see Apple's official article "Create a bootable installer for macOS": <https://support.apple.com/101578>.
 

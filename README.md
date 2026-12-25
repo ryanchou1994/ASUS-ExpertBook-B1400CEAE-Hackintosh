@@ -56,14 +56,14 @@ Steps to assemble an EFI folder. Run them from the repository root; you need Pyt
 | Install from scratch | [docs/INSTALL.md](docs/INSTALL.md) |
 | Check whether a feature works | [docs/STATUS.md](docs/STATUS.md) |
 | Look up a problem the author already ran into | [docs/PITFALLS.md](docs/PITFALLS.md) |
-| Generate your own SMBIOS identity fields | [config/SMBIOS.md](config/SMBIOS.md) (Chinese and English) |
+| Generate your own SMBIOS identity fields | [config/SMBIOS.md](config/SMBIOS.md) |
 | Check versions, sources and licenses of third-party components | [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md) (English), [manifest/components.json](manifest/components.json) |
-| Compare two configs, decode macOS panic logs from Linux, run sleep/wake test loops | [tools/](tools/) (usage at the top of each file, in Chinese) |
+| Print the key settings of a config (run it on two configs and diff the output), decode macOS panic logs from Linux, run sleep/wake test loops | [tools/](tools/) (usage at the top of each file, in Chinese) |
 
 ## Known limitations
 
 - **Pressing the trackpad down until it clicks does nothing.** Tap-to-click works (after login). A newer VoodooI2C master build and interrupt mode behave the same; the cause is unresolved.
-- **Touching the trackpad does not wake the screen when it is dark or the laptop is asleep**; press a key instead. Presumably DeepIdleInputWake does not recognize this trackpad (its device name `ETPD` is not in the auto-detection list); not verified.
+- **Touching the trackpad does not wake the laptop when the screen is dark or the laptop is asleep**; press a key instead. With the screen dark, this happens even right after boot with no sleep in between, so it is unrelated to light sleep; the cause is unresolved (pitfall 19). While asleep, the inference is that DeepIdleInputWake does not recognize this trackpad (its device name `ETPD` is not in the auto-detection list, and the plugin's trackpad fields are all 0); not verified (pitfall 23).
 - **A short press of the power button while awake does not put the laptop to sleep.** The system receives it, but press and release arrive almost at the same moment and are ignored as an accidental touch. Use the menu or close the lid.
 - **Opening the lid does not wake the laptop**; press the power button or a key. `acpi/experimental/SSDT-LIDWAKE.dsl` enables lid wake, but on this laptop it throws the motherboard clock off, so it is not in the config.
 - **Sleeping on battery with the lid closed does not last long.** Measured once: from a full charge it lost about 14–18 % per hour and was empty after roughly 5.5 to a little over 6 hours. Probably related to never reaching the deepest power state (S0ix 0 %); not verified. Shut it down before carrying it around, or let it sleep on AC power.
